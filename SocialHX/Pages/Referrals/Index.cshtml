@@ -5,7 +5,10 @@
     ViewData["Title"] = "Referrals";
 }
 
-<h1>Referrals</h1>
+<div class="rx-page rx-page-wide">
+<div class="rx-header">
+    <h1>Referrals</h1>
+</div>
 
 <p>
     <a asp-page="Create">Create New</a>
@@ -32,7 +35,7 @@
 }
 else
 {
-<table class="table">
+<table class="table rx-table">
     <thead>
         <tr>
             <th>Student</th>
@@ -85,3 +88,5 @@ else
     </tbody>
 </table>
 }
+<div class="rx-footer">Social Prescription &bull; SocialHX</div>
+</div>
