@@ -1,0 +1,122 @@
+:root {
+  --rx-paper: #fffdf6;
+  --rx-bg: #3a3434;
+  --rx-ink: #1f2a37;
+  --rx-muted: #6b7a86;
+  --rx-accent: #ff8800;
+  --rx-accent-dark: #ff8800;
+  --rx-line: #b8c4cc;
+}
+
+body:has(.rx-page) {
+  background: var(--rx-bg);
+}
+
+.rx-page {
+  max-width: 800px;
+  margin: 1.5rem auto;
+  padding: 2rem 2.5rem;
+  background: var(--rx-paper);
+  color: var(--rx-ink);
+  font-family: "Courier New", Courier, monospace;
+  border: 1px solid var(--rx-line);
+  border-top: 6px solid var(--rx-accent);
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+.rx-page-wide {
+  max-width: 1200px;
+}
+
+.rx-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 2px dashed var(--rx-line);
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.rx-header::before {
+  content: "HX";
+  font-size: 2.5rem;
+  line-height: 1;
+  color: var(--rx-accent);
+  font-weight: bold;
+}
+
+.rx-header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.rx-page a {
+  color: var(--rx-accent);
+}
+
+.rx-page a:hover {
+  color: var(--rx-accent-dark);
+}
+
+.rx-btn,
+.rx-page .btn-primary {
+  background-color: var(--rx-accent);
+  border-color: var(--rx-accent);
+  color: #fff;
+  font-family: inherit;
+}
+
+.rx-btn:hover,
+.rx-page .btn-primary:hover {
+  background-color: var(--rx-accent-dark);
+  border-color: var(--rx-accent-dark);
+  color: #fff;
+}
+
+.rx-page .btn-outline-primary {
+  color: var(--rx-accent);
+  border-color: var(--rx-accent);
+  font-family: inherit;
+}
+
+.rx-page .btn-outline-primary:hover {
+  background-color: var(--rx-accent);
+  border-color: var(--rx-accent);
+  color: #fff;
+}
+
+.rx-table {
+  --bs-table-bg: transparent;
+  color: var(--rx-ink);
+}
+
+.rx-table thead th {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--rx-muted);
+  border-bottom: 2px solid var(--rx-accent);
+}
+
+.rx-table tbody tr {
+  border-bottom: 1px dashed var(--rx-line);
+}
+
+.rx-table td {
+  vertical-align: middle;
+}
+
+.rx-footer {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 2px dashed var(--rx-line);
+  font-size: 0.85rem;
+  color: var(--rx-muted);
+}
+
+.rx-footer::before {
+  content: "Signature: ____________________";
+  display: block;
+  margin-bottom: 0.5rem;
+}
