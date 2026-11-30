@@ -44,7 +44,7 @@ namespace SocialHX.Pages.Students
                  select s;
             if (!string.IsNullOrEmpty(SearchString))
             {
-                students = students.Where(s => s.LastName.Contains(SearchString));
+                students = students.Where(s => s.LastName.ToLower().Contains(SearchString.ToLower()));
             }
 
             students = SortOrder switch

@@ -41,7 +41,7 @@ namespace SocialHX.Pages.Prescribers
                  select s;
             if (!string.IsNullOrEmpty(SearchString))
             {
-                prescribers = prescribers.Where(s => s.Name.Contains(SearchString));
+                prescribers = prescribers.Where(s => s.Name.ToLower().Contains(SearchString.ToLower()));
             }
 
             prescribers = SortOrder switch
