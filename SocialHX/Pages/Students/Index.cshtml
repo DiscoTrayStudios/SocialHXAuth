@@ -10,6 +10,13 @@
 <p>
     <a asp-page="Create">Create New</a>
 </p>
+<form>
+    <p>
+        <label>Last Name: <input type="text" asp-for="SearchString" /></label>
+        <input type="hidden" asp-for="SortOrder" />
+        <input type="submit" value="Filter" />
+    </p>
+</form>
 <table class="table">
     <thead>
         <tr>
@@ -17,10 +24,14 @@
                 @Html.DisplayNameFor(model => model.Student[0].Email)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Student[0].FirstName)
+                <a asp-page="./Index" asp-route-sortOrder="@Model.FirstNameSort" asp-route-searchString="@Model.SearchString">
+                    @Html.DisplayNameFor(model => model.Student[0].FirstName)
+                </a>
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Student[0].LastName)
+                <a asp-page="./Index" asp-route-sortOrder="@Model.LastNameSort" asp-route-searchString="@Model.SearchString">
+                    @Html.DisplayNameFor(model => model.Student[0].LastName)
+                </a>
             </th>
             <th>
                 @Html.DisplayNameFor(model => model.Student[0].Year)
