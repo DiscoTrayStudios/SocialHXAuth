@@ -125,8 +125,7 @@ body:has(.rx-page) {
   color: var(--rx-muted);
 }
 
-/* ---------- Row actions: one tidy line, no "|" separators ---------- */
-/* font-size: 0 hides the " | " text between links; children get their size back */
+
 .rx-page .table td:last-child {
   white-space: nowrap;
   text-align: right;
@@ -143,14 +142,12 @@ body:has(.rx-page) {
 .rx-page .table td:last-child > a:hover {
   text-decoration: underline;
 }
-/* Delete is quieter until you hover it */
 .rx-page .table td:last-child > a[href*="/Delete"] {
   color: var(--rx-muted);
 }
 .rx-page .table td:last-child > a[href*="/Delete"]:hover {
   color: #c0392b;
 }
-/* "Create Appointment", "Create Prescription": the next step, so it gets a button */
 .rx-page .table td:last-child > a[href*="/Create"] {
   display: inline-block;
   padding: 0.25rem 0.7rem;
@@ -178,7 +175,6 @@ body:has(.rx-page) {
   color: var(--rx-ink);
 }
 
-/* Long text (descriptions) shows one line with "..."; full text on Details */
 .rx-clip {
   max-width: 12rem;
   white-space: nowrap;
@@ -186,7 +182,6 @@ body:has(.rx-page) {
   text-overflow: ellipsis;
 }
 
-/* Prescriber's handwritten name in the Prescriptions list */
 .rx-signed {
   font-family: "Homemade Apple", cursive;
   font-size: 1rem;
@@ -194,12 +189,10 @@ body:has(.rx-page) {
   white-space: nowrap;
 }
 
-/* Pages that use a plain <h1> get the same header spacing as .rx-header */
 .rx-page > h1:first-child {
   margin-bottom: 1.5rem;
 }
 
-/* Orange focus ring instead of Bootstrap blue inside the cards */
 .rx-page .btn:focus,
 .rx-page .btn:active:focus {
   box-shadow: 0 0 0 0.2rem rgba(255, 136, 0, 0.35);

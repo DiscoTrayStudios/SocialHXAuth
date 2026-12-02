@@ -76,7 +76,7 @@ body {
   color: #b85f10 !important;
 }
 .navbar .navbar-text {
-  max-width: 13rem; /* long emails get "..." instead of pushing links */
+  max-width: 13rem;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -85,14 +85,12 @@ body {
   margin-right: 0.25rem;
   align-self: center;
 }
-/* On mid-size screens there is no room for the greeting, Sign out stays */
 @media (min-width: 1200px) and (max-width: 1399.98px) {
   .navbar .navbar-text {
     display: none;
   }
 }
 
-/* ---- 1. Footer readable on the dark background ---- */
 .footer.text-muted {
   color: #d9d2ca !important;
   border-top-color: rgba(255, 255, 255, 0.12) !important;
@@ -101,7 +99,6 @@ body {
   color: var(--hx-orange);
 }
 
-/* ---- 2. Prescriber signature (Prescriptions > Details only) ---- */
 .rx-signature {
   margin-top: 2rem;
   padding-top: 1rem;
