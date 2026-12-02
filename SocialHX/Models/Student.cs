@@ -10,8 +10,10 @@ public class Student
     [Required]
     public required string Email { get; set; }
     [Required]
+    [Display(Name = "First name")]
     public required string FirstName { get; set; }
     [Required]
+    [Display(Name = "Last name")]
     public required string LastName { get; set; }
     [Required]
     public required int Year { get; set; }

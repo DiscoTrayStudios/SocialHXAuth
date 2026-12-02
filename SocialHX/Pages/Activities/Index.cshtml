@@ -36,7 +36,7 @@
                     @Html.DisplayFor(modelItem => item.Name)
                 </td>
                 <td>
-                    @Html.DisplayFor(modelItem => item.Description)
+                    <div class="rx-clip" title="@item.Description">@item.Description</div>
                 </td>
                 <td>
                     @Html.DisplayFor(modelItem => item.DateTime)
