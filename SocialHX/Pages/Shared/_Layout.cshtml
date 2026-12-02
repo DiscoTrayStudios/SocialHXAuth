@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -9,6 +9,9 @@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/prescription-theme.css" asp-append-version="true" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Homemade+Apple&display=swap" />
     <link rel="stylesheet" href="~/SocialHX.styles.css" asp-append-version="true" />
 </head>
 
@@ -62,8 +65,9 @@
             </header>
             <div class="container">
                 <main role="main" class="pb-3">
-                    <div class="rx-page">
+                    <div class="rx-page rx-page-wide">
                         @RenderBody()
+                        <div class="rx-footer">Social Prescription &bull; SocialHX</div>
                     </div>
                 </main>
             </div>

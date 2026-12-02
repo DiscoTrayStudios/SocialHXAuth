@@ -29,7 +29,8 @@ body:has(.rx-page) {
   max-width: 1200px;
 }
 
-.rx-header {
+.rx-header,
+.rx-page > h1:first-child {
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -38,7 +39,8 @@ body:has(.rx-page) {
   margin-bottom: 1.5rem;
 }
 
-.rx-header::before {
+.rx-header::before,
+.rx-page > h1:first-child::before {
   content: "HX";
   font-size: 2.5rem;
   line-height: 1;
@@ -46,7 +48,8 @@ body:has(.rx-page) {
   font-weight: bold;
 }
 
-.rx-header h1 {
+.rx-header h1,
+.rx-page > h1:first-child {
   margin: 0;
   font-size: 1.8rem;
 }
@@ -60,6 +63,7 @@ body:has(.rx-page) {
 }
 
 .rx-btn,
+.rx-page a.rx-btn,
 .rx-page .btn-primary {
   background-color: var(--rx-accent);
   border-color: var(--rx-accent);
@@ -68,6 +72,7 @@ body:has(.rx-page) {
 }
 
 .rx-btn:hover,
+.rx-page a.rx-btn:hover,
 .rx-page .btn-primary:hover {
   background-color: var(--rx-accent-dark);
   border-color: var(--rx-accent-dark);
@@ -86,12 +91,15 @@ body:has(.rx-page) {
   color: #fff;
 }
 
-.rx-table {
+.rx-table,
+.rx-page .table {
   --bs-table-bg: transparent;
+  font-size: 0.9rem;
   color: var(--rx-ink);
 }
 
-.rx-table thead th {
+.rx-table thead th,
+.rx-page .table thead th {
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -99,11 +107,13 @@ body:has(.rx-page) {
   border-bottom: 2px solid var(--rx-accent);
 }
 
-.rx-table tbody tr {
+.rx-table tbody tr,
+.rx-page .table tbody tr {
   border-bottom: 1px dashed var(--rx-line);
 }
 
-.rx-table td {
+.rx-table td,
+.rx-page .table td {
   vertical-align: middle;
 }
 
@@ -115,8 +125,82 @@ body:has(.rx-page) {
   color: var(--rx-muted);
 }
 
-.rx-footer::before {
-  content: "Signature: ____________________";
-  display: block;
-  margin-bottom: 0.5rem;
+/* ---------- Row actions: one tidy line, no "|" separators ---------- */
+/* font-size: 0 hides the " | " text between links; children get their size back */
+.rx-page .table td:last-child {
+  white-space: nowrap;
+  text-align: right;
+  font-size: 0;
+}
+.rx-page .table td:last-child > * {
+  font-size: 0.8rem;
+  margin-left: 0.6rem;
+  vertical-align: middle;
+}
+.rx-page .table td:last-child > a {
+  text-decoration: none;
+}
+.rx-page .table td:last-child > a:hover {
+  text-decoration: underline;
+}
+/* Delete is quieter until you hover it */
+.rx-page .table td:last-child > a[href*="/Delete"] {
+  color: var(--rx-muted);
+}
+.rx-page .table td:last-child > a[href*="/Delete"]:hover {
+  color: #c0392b;
+}
+/* "Create Appointment", "Create Prescription": the next step, so it gets a button */
+.rx-page .table td:last-child > a[href*="/Create"] {
+  display: inline-block;
+  padding: 0.25rem 0.7rem;
+  border-radius: 4px;
+  background: var(--rx-accent);
+  color: #fff;
+}
+.rx-page .table td:last-child > a[href*="/Create"]:hover {
+  text-decoration: none;
+  filter: brightness(0.95);
+}
+.rx-page .table td:last-child .dropdown-toggle {
+  font-size: 0.8rem;
+  padding: 0.25rem 0.7rem;
+  background: var(--rx-accent);
+  border-color: var(--rx-accent);
+  color: #fff;
+  font-family: inherit;
+}
+.rx-page .dropdown-menu {
+  font-family: inherit;
+  font-size: 0.85rem;
+}
+.rx-page .dropdown-menu .dropdown-item {
+  color: var(--rx-ink);
+}
+
+/* Long text (descriptions) shows one line with "..."; full text on Details */
+.rx-clip {
+  max-width: 12rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Prescriber's handwritten name in the Prescriptions list */
+.rx-signed {
+  font-family: "Homemade Apple", cursive;
+  font-size: 1rem;
+  color: #1d3b72;
+  white-space: nowrap;
+}
+
+/* Pages that use a plain <h1> get the same header spacing as .rx-header */
+.rx-page > h1:first-child {
+  margin-bottom: 1.5rem;
+}
+
+/* Orange focus ring instead of Bootstrap blue inside the cards */
+.rx-page .btn:focus,
+.rx-page .btn:active:focus {
+  box-shadow: 0 0 0 0.2rem rgba(255, 136, 0, 0.35);
 }

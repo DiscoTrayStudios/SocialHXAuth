@@ -101,44 +101,6 @@ body {
   color: var(--hx-orange);
 }
 
-/* ---- 3. Action links in tables (Edit | Details | Delete ...) ----
-   Targets the last cell of any table row that contains links.
-   font-size: 0 hides the " | " separators, the links get their size back. */
-.table td:last-child:has(> a) {
-  font-size: 0;
-  min-width: 9rem;
-}
-.table td:last-child:has(> a) > a {
-  display: inline-block;
-  font-size: 0.78rem;
-  line-height: 1.2;
-  padding: 0.3rem 0.6rem;
-  margin: 0 0.3rem 0.3rem 0;
-  border: 1px solid var(--hx-orange);
-  border-radius: 6px;
-  color: #b85f10;
-  text-decoration: none;
-  white-space: nowrap;
-  transition:
-    background-color 0.15s,
-    color 0.15s;
-}
-.table td:last-child:has(> a) > a:hover {
-  background-color: var(--hx-orange);
-  color: #fff;
-}
-.table td:last-child:has(> a) > a[href*="/Delete"] {
-  border-color: #d9534f;
-  color: #c9302c;
-}
-.table td:last-child:has(> a) > a[href*="/Delete"]:hover {
-  background-color: #d9534f;
-  color: #fff;
-}
-.table td {
-  vertical-align: middle;
-}
-
 /* ---- 2. Prescriber signature (Prescriptions > Details only) ---- */
 .rx-signature {
   margin-top: 2rem;

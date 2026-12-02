@@ -120,10 +120,6 @@
             @Html.DisplayFor(model => model.Prescription.Status)
         </dd>
     </dl>
-    <!-- 2. Prescriber's signature (font only loaded on this page) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Homemade+Apple&display=swap" rel="stylesheet">
     <div class="rx-signature">
         <span class="rx-signature-label">Prescriber signature:</span>
         <span class="rx-signature-name">@Model.Prescription.Appointment?.Prescriber?.Name</span>

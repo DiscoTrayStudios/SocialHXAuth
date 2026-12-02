@@ -5,7 +5,7 @@
     ViewData["Title"] = "Appointments";
 }
 
-<h1>Appointments: Index</h1>
+<h1>Appointments</h1>
 
 <p>
     <a asp-page="Create">Create New</a>
@@ -52,11 +52,12 @@ else
                             @Html.DisplayFor(modelItem => item.Prescriber.Email)
                         </td>
                         <td>
-                            @Html.DisplayFor(modelItem => item.Description)
+                            <div class="rx-clip" title="@item.Description">@item.Description</div>
                         </td>
                         <td>
                             <a asp-page="./Edit" asp-route-id="@item.AppointmentID">Edit</a> |
-                            <a asp-page="/Prescriptions/Create" asp-route-appt="@item.AppointmentID">Create Prescription</a> |
+                            <a asp-page="./Details" asp-route-id="@item.AppointmentID">Details</a> |
+                            <a asp-page="/Prescriptions/Create" asp-route-appt="@item.AppointmentID">+ Prescription</a> |
                             <a asp-page="./Delete" asp-route-id="@item.AppointmentID">Delete</a>
                         </td>
                     </tr>

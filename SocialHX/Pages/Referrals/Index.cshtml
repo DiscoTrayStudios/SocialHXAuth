@@ -35,17 +35,15 @@
 }
 else
 {
+<div class="table-responsive">
 <table class="table rx-table">
     <thead>
         <tr>
             <th>Student</th>
-            <th>Submitter</th>
-            <th>First name</th>
-            <th>Last name</th>
-            <th>Email</th>
+            <th>Submitted by</th>
+            <th>Concerns</th>
             <th>Student aware</th>
             <th>Description</th>
-            <th>Concerns</th>
             <th></th>
         </tr>
     </thead>
@@ -53,39 +51,23 @@ else
         @foreach (var item in Model.Referral)
         {
             <tr>
+                <td>@item.Student?.Email</td>
                 <td>
-                    @item.Student?.Email
+                    @item.SubmitterFirstName @item.SubmitterLastName
+                    <div class="small text-muted">@item.Submitter</div>
                 </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.Submitter)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.SubmitterFirstName)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.SubmitterLastName)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.SubmitterEmail)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.StudentAware)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.Description)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.Concerns)
-                </td>
+                <td>@Html.DisplayFor(modelItem => item.Concerns)</td>
+                <td>@(item.StudentAware ? "Yes" : "No")</td>
+                <td><div class="rx-clip" title="@item.Description">@item.Description</div></td>
                 <td>
                     <a asp-page="./Edit" asp-route-id="@item.ReferralID">Edit</a> |
                     <a asp-page="./Details" asp-route-id="@item.ReferralID">Details</a> |
                     <a asp-page="./Delete" asp-route-id="@item.ReferralID">Delete</a> |
-                    <a asp-page="/Appointments/Create" asp-route-id="@item.StudentID">Create Appointment</a>
+                    <a asp-page="/Appointments/Create" asp-route-id="@item.StudentID">+ Appointment</a>
                 </td>
             </tr>
         }
     </tbody>
 </table>
+</div>
 }
-<div class="rx-footer">Social Prescription &bull; SocialHX</div>
