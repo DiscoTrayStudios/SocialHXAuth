@@ -27,6 +27,8 @@ namespace SocialHX.Pages.Prescriptions
             ? await _context.Prescription
                 .Include(p => p.Appointment)
                     .ThenInclude(p => p.Student)
+                .Include(p => p.Appointment)
+                    .ThenInclude(p => p.Prescriber)
                 .Include(p => p.Event1)
                 .Include(p => p.Event2)
                 .Include(p => p.Event3)
@@ -35,6 +37,8 @@ namespace SocialHX.Pages.Prescriptions
                 await _context.Prescription
                 .Include(p => p.Appointment)
                     .ThenInclude(p => p.Student)
+                .Include(p => p.Appointment)
+                    .ThenInclude(p => p.Prescriber)
                 .Include(p => p.Event1)
                 .Include(p => p.Event2)
                 .Include(p => p.Event3)

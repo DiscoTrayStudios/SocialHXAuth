@@ -120,6 +120,10 @@
             @Html.DisplayFor(model => model.Prescription.Status)
         </dd>
     </dl>
+    <div class="rx-signature">
+        <span class="rx-signature-label">Prescriber signature:</span>
+        <span class="rx-signature-name">@Model.Prescription.Appointment?.Prescriber?.Name</span>
+    </div>
 </div>
 <div>
     <a asp-page="./Edit" asp-route-id="@Model.Prescription.PrescriptionID">Edit</a> |

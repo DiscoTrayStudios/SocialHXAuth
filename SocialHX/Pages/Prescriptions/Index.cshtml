@@ -13,21 +13,12 @@
 <table class="table">
     <thead>
         <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Prescription[0].Appointment)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Prescription[0].DateTime)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Prescription[0].Week1DateTime)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Prescription[0].Week4DateTime)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Prescription[0].Status)
-            </th>
+            <th>Student</th>
+            <th>Signed by</th>
+            <th>Prescribed</th>
+            <th>Week 1</th>
+            <th>Week 4</th>
+            <th>Status</th>
             <th></th>
         </tr>
     </thead>
@@ -35,27 +26,23 @@
         @foreach (var item in Model.Prescription)
         {
             <tr>
-                <td>
-                    @Html.DisplayFor(modelItem => item.Appointment.Student.Email)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.DateTime)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.Week1DateTime)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.Week4DateTime)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.Status)
-                </td>
+                <td>@item.Appointment?.Student?.Email</td>
+                <td><span class="rx-signed">@item.Appointment?.Prescriber?.Name</span></td>
+                <td>@item.DateTime.ToString("MMM d, yyyy")</td>
+                <td>@item.Week1DateTime.ToString("MMM d")</td>
+                <td>@item.Week4DateTime.ToString("MMM d")</td>
+                <td>@item.Status</td>
                 <td>
                     <a asp-page="./Edit" asp-route-id="@item.PrescriptionID">Edit</a> |
                     <a asp-page="./Details" asp-route-id="@item.PrescriptionID">Details</a> |
-                    <a asp-page="./Delete" asp-route-id="@item.PrescriptionID">Delete</a> |
-                    <a asp-page="/FollowUpsWeek1/Create" asp-route-id="@item.PrescriptionID">Follow Up: Week 1</a> |
-                    <a asp-page="/FollowUpsWeek4/Create" asp-route-id="@item.PrescriptionID">Follow Up: Week 4</a>
+                    <a asp-page="./Delete" asp-route-id="@item.PrescriptionID">Delete</a>
+                    <div class="dropdown d-inline-block">
+                        <button class="btn btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Follow up</button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" asp-page="/FollowUpsWeek1/Create" asp-route-id="@item.PrescriptionID">Week 1</a></li>
+                            <li><a class="dropdown-item" asp-page="/FollowUpsWeek4/Create" asp-route-id="@item.PrescriptionID">Week 4</a></li>
+                        </ul>
+                    </div>
                 </td>
             </tr>
         }
