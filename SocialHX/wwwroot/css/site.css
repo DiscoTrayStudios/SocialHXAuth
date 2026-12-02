@@ -8,8 +8,14 @@ html {
   }
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+  box-shadow:
+    0 0 0 0.1rem white,
+    0 0 0 0.25rem #258cfb;
 }
 
 html {
@@ -21,11 +27,136 @@ body {
   margin-bottom: 60px;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+.form-floating > .form-control-plaintext::placeholder,
+.form-floating > .form-control::placeholder {
   color: var(--bs-secondary-color);
   text-align: end;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+.form-floating > .form-control-plaintext:focus::placeholder,
+.form-floating > .form-control:focus::placeholder {
   text-align: start;
+}
+
+:root {
+  --hx-orange: #ef9135;
+  --hx-orange-soft: #fdebd8;
+  --hx-ink: #3a3534;
+  --hx-muted: #8a827c;
+}
+
+.navbar {
+  border-bottom: 3px solid var(--hx-orange) !important;
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+}
+.navbar .navbar-brand {
+  word-break: normal;
+  white-space: nowrap;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--hx-ink);
+}
+.navbar .navbar-brand:hover {
+  color: var(--hx-orange);
+}
+.navbar .nav-link.text-dark {
+  color: var(--hx-ink) !important;
+  border-radius: 999px;
+  padding: 0.35rem 0.7rem !important;
+  margin: 0 0.05rem;
+  white-space: nowrap;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.navbar .nav-link.text-dark:hover,
+.navbar .nav-link.text-dark.active {
+  background-color: var(--hx-orange-soft);
+  color: #b85f10 !important;
+}
+.navbar .navbar-text {
+  max-width: 13rem; /* long emails get "..." instead of pushing links */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.8rem;
+  color: var(--hx-muted) !important;
+  margin-right: 0.25rem;
+  align-self: center;
+}
+/* On mid-size screens there is no room for the greeting, Sign out stays */
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .navbar .navbar-text {
+    display: none;
+  }
+}
+
+/* ---- 1. Footer readable on the dark background ---- */
+.footer.text-muted {
+  color: #d9d2ca !important;
+  border-top-color: rgba(255, 255, 255, 0.12) !important;
+}
+.footer a {
+  color: var(--hx-orange);
+}
+
+/* ---- 3. Action links in tables (Edit | Details | Delete ...) ----
+   Targets the last cell of any table row that contains links.
+   font-size: 0 hides the " | " separators, the links get their size back. */
+.table td:last-child:has(> a) {
+  font-size: 0;
+  min-width: 9rem;
+}
+.table td:last-child:has(> a) > a {
+  display: inline-block;
+  font-size: 0.78rem;
+  line-height: 1.2;
+  padding: 0.3rem 0.6rem;
+  margin: 0 0.3rem 0.3rem 0;
+  border: 1px solid var(--hx-orange);
+  border-radius: 6px;
+  color: #b85f10;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.table td:last-child:has(> a) > a:hover {
+  background-color: var(--hx-orange);
+  color: #fff;
+}
+.table td:last-child:has(> a) > a[href*="/Delete"] {
+  border-color: #d9534f;
+  color: #c9302c;
+}
+.table td:last-child:has(> a) > a[href*="/Delete"]:hover {
+  background-color: #d9534f;
+  color: #fff;
+}
+.table td {
+  vertical-align: middle;
+}
+
+/* ---- 2. Prescriber signature (Prescriptions > Details only) ---- */
+.rx-signature {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px dashed #c9c2b8;
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+}
+.rx-signature-label {
+  color: var(--hx-muted);
+  font-size: 0.85rem;
+}
+.rx-signature-name {
+  font-family: "Homemade Apple", cursive;
+  font-size: 1.6rem;
+  color: #1d3b72;
+  border-bottom: 1px solid var(--hx-ink);
+  padding: 0 1.5rem 0.2rem 0.25rem;
+  min-width: 14rem;
 }
